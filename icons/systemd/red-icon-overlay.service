@@ -1,10 +1,15 @@
 [Unit]
 Description=Generate red icon-theme overrides for installed applications
 ConditionPathExists=%h/.local/bin/hacker-red-icon-overlay
+# Package upgrades touch many launchers; never let that disable the watcher.
+StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot
+# Collect a burst of launcher changes into a single run.
+ExecStartPre=/bin/sleep 5
 ExecStart=%h/.local/bin/hacker-red-icon-overlay
-Nice=10
+Nice=19
+CPUSchedulingPolicy=idle
 IOSchedulingClass=idle
 TimeoutStartSec=5min

@@ -1,7 +1,6 @@
 [Unit]
 Description=Watch application launchers for red icon-theme updates
-StartLimitIntervalSec=60s
-StartLimitBurst=4
+StartLimitIntervalSec=0
 
 [Path]
 PathChanged=/usr/share/applications

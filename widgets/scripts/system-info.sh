@@ -27,7 +27,14 @@ case "${1:-}" in
         fi
         ;;
     temp)
-        for input in /sys/class/thermal/thermal_zone*/temp; do
+        # Prefer the CPU package sensor; zone 0 is often a fixed board value.
+        preferred=""
+        for zone in /sys/class/thermal/thermal_zone*; do
+            case "$(cat "$zone/type" 2>/dev/null)" in
+                x86_pkg_temp|cpu-thermal|cpu_thermal) preferred=$zone/temp; break ;;
+            esac
+        done
+        for input in "$preferred" /sys/class/thermal/thermal_zone*/temp; do
             if [ -r "$input" ]; then
                 value=$(cat "$input")
                 [ "$value" -gt 0 ] 2>/dev/null || continue

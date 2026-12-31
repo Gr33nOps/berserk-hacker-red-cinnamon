@@ -33,7 +33,7 @@
   outline-width: 2px;
   outline-color: transparent;
   outline-offset: -4px;
-  -gtk-outline-radius: 8;
+  -gtk-outline-radius: 8px;
   -gtk-secondary-caret-color: #F44336;
 }
 
@@ -63,17 +63,17 @@ entry selection, label selection, textview text selection:focus, textview text s
 }
 
 .linked:not(.vertical) > button:first-child, .linked:not(.vertical) > spinbutton.vertical:first-child, .linked:not(.vertical) > spinbutton:first-child:not(.vertical), .linked:not(.vertical) > entry:first-child {
-  border-top-left-radius: 8;
-  border-bottom-left-radius: 8;
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
 }
 
 .linked:not(.vertical) > button:last-child, .linked:not(.vertical) > spinbutton.vertical:last-child, .linked:not(.vertical) > spinbutton:last-child:not(.vertical), .linked:not(.vertical) > entry:last-child {
-  border-top-right-radius: 8;
-  border-bottom-right-radius: 8;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
 }
 
 .linked:not(.vertical) > button:only-child, .linked:not(.vertical) > spinbutton.vertical:only-child, .linked:not(.vertical) > spinbutton:only-child:not(.vertical), .linked:not(.vertical) > entry:only-child {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .linked.vertical > button, .linked.vertical > spinbutton.vertical, .linked.vertical > spinbutton:not(.vertical), .linked.vertical > entry {
@@ -81,17 +81,17 @@ entry selection, label selection, textview text selection:focus, textview text s
 }
 
 .linked.vertical > button:first-child, .linked.vertical > spinbutton.vertical:first-child, .linked.vertical > spinbutton:first-child:not(.vertical), .linked.vertical > entry:first-child {
-  border-top-left-radius: 8;
-  border-top-right-radius: 8;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
 }
 
 .linked.vertical > button:last-child, .linked.vertical > spinbutton.vertical:last-child, .linked.vertical > spinbutton:last-child:not(.vertical), .linked.vertical > entry:last-child {
-  border-bottom-left-radius: 8;
-  border-bottom-right-radius: 8;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
 }
 
 .linked.vertical > button:only-child, .linked.vertical > spinbutton.vertical:only-child, .linked.vertical > spinbutton:only-child:not(.vertical), .linked.vertical > entry:only-child {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 /***************
@@ -166,7 +166,7 @@ textview border {
 }
 
 iconview {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .rubberband,
@@ -190,7 +190,7 @@ treeview.view flowbox rubberband {
 
 flowbox flowboxchild {
   padding: 4px;
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .content-view .tile:selected {
@@ -214,7 +214,7 @@ headerbar label:disabled, tab label:disabled, button label:disabled {
 }
 
 label.osd {
-  border-radius: 8;
+  border-radius: 8px;
   background-color: rgba(0, 0, 0, 0.9);
   color: white;
 }
@@ -269,7 +269,7 @@ spinbutton.vertical, spinbutton:not(.vertical),
 entry {
   min-height: 36px;
   padding: 0 8px;
-  border-radius: 8;
+  border-radius: 8px;
   caret-color: currentColor;
   transition: all 75ms cubic-bezier(0, 0, 0.2, 1), box-shadow 300ms cubic-bezier(0, 0, 0.2, 1);
   box-shadow: inset 0 0 0 2px transparent;
@@ -408,7 +408,7 @@ entry progress {
 }
 
 .gedit-search-slider .linked:not(.vertical) > entry {
-  border-radius: 8;
+  border-radius: 8px;
   transition: all 75ms cubic-bezier(0, 0, 0.2, 1), box-shadow 300ms cubic-bezier(0, 0, 0.2, 1);
   border-image: none;
   box-shadow: inset 0 0 0 2px transparent;
@@ -643,7 +643,7 @@ button {
   min-height: 24px;
   min-width: 16px;
   padding: 6px 10px;
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 button:drop(active) {
@@ -745,7 +745,7 @@ button.image-button {
 button.text-button.image-button {
   min-width: 24px;
   padding: 6px;
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 button.text-button.image-button label:first-child {
@@ -769,7 +769,7 @@ button.text-button.image-button image:not(:only-child) {
 }
 
 .linked:not(.vertical) > button.flat:not(:only-child), .linked.vertical > button.flat:not(:only-child) {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .linked:not(.vertical) > button.flat:not(:only-child).image-button:not(.text-button), .linked.vertical > button.flat:not(:only-child).image-button:not(.text-button) {
@@ -1097,7 +1097,7 @@ combobox.linked button:nth-child(2):dir(rtl) {
 }
 
 combobox > .linked:not(.vertical) > entry:not(:only-child) {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 combobox > .linked:not(.vertical) > entry:not(:only-child):first-child {
@@ -1115,7 +1115,7 @@ combobox > .linked:not(.vertical) > button:not(:only-child) {
   min-width: 16px;
   margin: 6px;
   padding: 4px;
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .linked:not(.vertical) > combobox:not(:first-child) > box > button.combo {
@@ -1139,7 +1139,7 @@ combobox > .linked:not(.vertical) > button:not(:only-child) {
 }
 
 button.combo:only-child {
-  border-radius: 8;
+  border-radius: 8px;
   font-weight: normal;
   transition: all 75ms cubic-bezier(0, 0, 0.2, 1), box-shadow 300ms cubic-bezier(0, 0, 0.2, 1);
   box-shadow: inset 0 0 0 2px transparent;
@@ -1184,7 +1184,7 @@ toolbar {
 frame.documents-dropdown, .app-notification, toolbar.osd {
   transition: box-shadow 75ms cubic-bezier(0, 0, 0.2, 1);
   padding: 6px;
-  border-radius: 8;
+  border-radius: 8px;
   box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.2), 0 4px 4px 0 rgba(0, 0, 0, 0.14), 0 1px 6px 0 rgba(0, 0, 0, 0.12), inset 0 1px rgba(255, 255, 255, 0.1);
   background-color: #121212;
 }
@@ -1249,7 +1249,7 @@ toolbar:not(.inline-toolbar):not(.osd) switch {
 }
 
 frame.view + .inline-toolbar {
-  border-radius: 0 0 8 8;
+  border-radius: 0 0 8px 8px;
 }
 
 searchbar > revealer > box,
@@ -1385,16 +1385,16 @@ searchbar > revealer > box {
 }
 
 .titlebar .linked:not(.vertical) > entry {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .titlebar .linked:not(.vertical) > entry.search + button {
-  border-radius: 8;
+  border-radius: 8px;
   margin-left: 3px;
 }
 
 .linked:not(.vertical) > .titlebar button.suggested-action, .linked:not(.vertical) > .titlebar button.destructive-action {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .titlebar button.suggested-action:disabled, .titlebar button.destructive-action:disabled {
@@ -1639,7 +1639,7 @@ window.background.csd > widget > headerbar:not(.titlebar) button.titlebutton {
   padding-left: 6px;
   padding-right: 6px;
   border-image: radial-gradient(circle closest-corner at center calc(100% - 1px), #F44336 0%, transparent 0%) 0 0 0/0 0 0px;
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .caja-pathbar button:checked,
@@ -2107,11 +2107,11 @@ frame > paned > notebook > header, notebook.frame > header {
 }
 
 notebook.frame, notebook.frame > stack {
-  border-radius: 4;
+  border-radius: 4px;
 }
 
 notebook.frame > stack .inline-toolbar {
-  border-radius: 0 0 4 4;
+  border-radius: 0 0 4px 4px;
 }
 
 notebook.frame > stack > scrolledwindow.frame {
@@ -2119,15 +2119,15 @@ notebook.frame > stack > scrolledwindow.frame {
 }
 
 .background.csd notebook.frame, .background.csd notebook.frame > stack {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .background.csd notebook.frame > stack scrolledwindow.frame {
-  border-radius: 8 8 0 0;
+  border-radius: 8px 8px 0 0;
 }
 
 .background.csd notebook.frame > stack .inline-toolbar {
-  border-radius: 0 0 8 8;
+  border-radius: 0 0 8px 8px;
 }
 
 notebook > stack {
@@ -2136,11 +2136,11 @@ notebook > stack {
 
 notebook.frame frame > border {
   border: none;
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 notebook.frame frame > list row.activatable {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 notebook:focus tab:checked {
@@ -2148,67 +2148,67 @@ notebook:focus tab:checked {
 }
 
 notebook > header.top > tabs > tab {
-  border-radius: 4 4 0 0;
+  border-radius: 4px 4px 0 0;
 }
 
 notebook > header.bottom > tabs > tab {
-  border-radius: 0 0 4 4;
+  border-radius: 0 0 4px 4px;
 }
 
 notebook > header.left > tabs > tab {
-  border-radius: 4 0 0 4;
+  border-radius: 4px 0 0 4px;
 }
 
 notebook > header.right > tabs > tab {
-  border-radius: 0 4 4 0;
+  border-radius: 0 4px 4px 0;
 }
 
 notebook.frame > header.top {
-  border-radius: 4 4 0 0;
+  border-radius: 4px 4px 0 0;
 }
 
 notebook.frame > header.bottom {
-  border-radius: 0 0 4 4;
+  border-radius: 0 0 4px 4px;
 }
 
 notebook.frame > header.left {
-  border-radius: 4 0 0 4;
+  border-radius: 4px 0 0 4px;
 }
 
 notebook.frame > header.right {
-  border-radius: 0 4 4 0;
+  border-radius: 0 4px 4px 0;
 }
 
 .background.csd notebook.frame > header.top {
-  border-radius: 8 8 0 0;
+  border-radius: 8px 8px 0 0;
 }
 
 .background.csd notebook.frame > header.top > tabs > tab {
-  border-radius: 8 8 0 0;
+  border-radius: 8px 8px 0 0;
 }
 
 .background.csd notebook.frame > header.bottom {
-  border-radius: 0 0 8 8;
+  border-radius: 0 0 8px 8px;
 }
 
 .background.csd notebook.frame > header.bottom > tabs > tab {
-  border-radius: 0 0 8 8;
+  border-radius: 0 0 8px 8px;
 }
 
 .background.csd notebook.frame > header.left {
-  border-radius: 8 0 0 8;
+  border-radius: 8px 0 0 8px;
 }
 
 .background.csd notebook.frame > header.left > tabs > tab {
-  border-radius: 8 0 0 8;
+  border-radius: 8px 0 0 8px;
 }
 
 .background.csd notebook.frame > header.right {
-  border-radius: 0 8 8 0;
+  border-radius: 0 8px 8px 0;
 }
 
 .background.csd notebook.frame > header.right > tabs > tab {
-  border-radius: 0 8 8 0;
+  border-radius: 0 8px 8px 0;
 }
 
 notebook > header {
@@ -2725,7 +2725,7 @@ radio:indeterminate {
 menu menuitem check {
   min-height: 18px;
   min-width: 18px;
-  border-radius: 8;
+  border-radius: 8px;
   -gtk-icon-source: -gtk-recolor(url("assets/scalable/small-unchecked-symbolic.svg"));
 }
 
@@ -3045,12 +3045,12 @@ progressbar.vertical progress {
 }
 
 progressbar trough {
-  border-radius: 8;
+  border-radius: 8px;
   background-color: rgba(255, 255, 255, 0.15);
 }
 
 progressbar progress {
-  border-radius: 8;
+  border-radius: 8px;
   background-color: #F44336;
 }
 
@@ -3100,7 +3100,7 @@ levelbar.vertical.discrete block:not(:last-child) {
 }
 
 levelbar trough {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 levelbar block.low {
@@ -3145,7 +3145,7 @@ frame > border, .frame {
 }
 
 .frame.view {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .frame.flat {
@@ -3258,17 +3258,17 @@ window.background.csd > box > stack > scrolledwindow > viewport > box > list, pr
 }
 
 window.background.csd stack stack stack frame > list row.activatable:first-child, window.background.csd > stack > list row.activatable:first-child, preferencesgroup list row.activatable:first-child, .geary-accounts-editor-pane list row.activatable:first-child, dialog.background scrolledwindow.frame > viewport > list > row.activatable:first-child, window.background.csd.unified > deck > deck > deck list row.activatable:first-child, hdyleaflet list.view row.activatable:first-child, hdyleaflet list.frame row.activatable:first-child, leaflet list.view row.activatable:first-child, leaflet list.frame row.activatable:first-child, box.horizontal > stack.background list.view row.activatable:first-child, box.horizontal > stack.background list.frame row.activatable:first-child, hdyleaflet stack.background scrolledwindow > viewport list row.activatable:first-child, hdyleaflet overlay scrolledwindow > viewport list row.activatable:first-child, leaflet stack.background scrolledwindow > viewport list row.activatable:first-child, leaflet overlay scrolledwindow > viewport list row.activatable:first-child, box.horizontal > stack.background stack.background scrolledwindow > viewport list row.activatable:first-child, box.horizontal > stack.background overlay scrolledwindow > viewport list row.activatable:first-child, hdyleaflet frame:not(.view) list:not(.contacts-contact-list) row.activatable:first-child, leaflet frame:not(.view) list:not(.contacts-contact-list) row.activatable:first-child, box.horizontal > stack.background frame:not(.view) list:not(.contacts-contact-list) row.activatable:first-child, list.tweak-group list row.activatable:first-child, .tweak-group-startup row.activatable:first-child, list.content:not(.conversation-listbox) > row:first-child {
-  border-top-left-radius: 8;
-  border-top-right-radius: 8;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
 }
 
 window.background.csd stack stack stack frame > list row.activatable:last-child, window.background.csd > stack > list row.activatable:last-child, preferencesgroup list row.activatable:last-child, .geary-accounts-editor-pane list row.activatable:last-child, dialog.background scrolledwindow.frame > viewport > list > row.activatable:last-child, window.background.csd.unified > deck > deck > deck list row.activatable:last-child, hdyleaflet list.view row.activatable:last-child, hdyleaflet list.frame row.activatable:last-child, leaflet list.view row.activatable:last-child, leaflet list.frame row.activatable:last-child, box.horizontal > stack.background list.view row.activatable:last-child, box.horizontal > stack.background list.frame row.activatable:last-child, hdyleaflet stack.background scrolledwindow > viewport list row.activatable:last-child, hdyleaflet overlay scrolledwindow > viewport list row.activatable:last-child, leaflet stack.background scrolledwindow > viewport list row.activatable:last-child, leaflet overlay scrolledwindow > viewport list row.activatable:last-child, box.horizontal > stack.background stack.background scrolledwindow > viewport list row.activatable:last-child, box.horizontal > stack.background overlay scrolledwindow > viewport list row.activatable:last-child, hdyleaflet frame:not(.view) list:not(.contacts-contact-list) row.activatable:last-child, leaflet frame:not(.view) list:not(.contacts-contact-list) row.activatable:last-child, box.horizontal > stack.background frame:not(.view) list:not(.contacts-contact-list) row.activatable:last-child, list.tweak-group list row.activatable:last-child, .tweak-group-startup row.activatable:last-child, list.content:not(.conversation-listbox) > row:last-child {
-  border-bottom-left-radius: 8;
-  border-bottom-right-radius: 8;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
 }
 
 window.background.csd stack stack stack frame > list row.activatable:only-child, window.background.csd > stack > list row.activatable:only-child, preferencesgroup list row.activatable:only-child, .geary-accounts-editor-pane list row.activatable:only-child, dialog.background scrolledwindow.frame > viewport > list > row.activatable:only-child, window.background.csd.unified > deck > deck > deck list row.activatable:only-child, hdyleaflet list.view row.activatable:only-child, hdyleaflet list.frame row.activatable:only-child, leaflet list.view row.activatable:only-child, leaflet list.frame row.activatable:only-child, box.horizontal > stack.background list.view row.activatable:only-child, box.horizontal > stack.background list.frame row.activatable:only-child, hdyleaflet stack.background scrolledwindow > viewport list row.activatable:only-child, hdyleaflet overlay scrolledwindow > viewport list row.activatable:only-child, leaflet stack.background scrolledwindow > viewport list row.activatable:only-child, leaflet overlay scrolledwindow > viewport list row.activatable:only-child, box.horizontal > stack.background stack.background scrolledwindow > viewport list row.activatable:only-child, box.horizontal > stack.background overlay scrolledwindow > viewport list row.activatable:only-child, hdyleaflet frame:not(.view) list:not(.contacts-contact-list) row.activatable:only-child, leaflet frame:not(.view) list:not(.contacts-contact-list) row.activatable:only-child, box.horizontal > stack.background frame:not(.view) list:not(.contacts-contact-list) row.activatable:only-child, list.tweak-group list row.activatable:only-child, .tweak-group-startup row.activatable:only-child, list.content:not(.conversation-listbox) > row:only-child {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 window.background.csd > box.vertical > overlay > stack > box.vertical > box.horizontal > revealer > stack > list > row.activatable,
@@ -3812,12 +3812,12 @@ infobar.error:hover > revealer > box {
  * Tooltips *
  ************/
 tooltip {
-  border-radius: 4;
+  border-radius: 4px;
   box-shadow: none;
 }
 
 tooltip.background, tooltip.background.csd {
-  border-radius: 8;
+  border-radius: 8px;
   background-color: rgba(0, 0, 0, 0.9);
   color: white;
 }
@@ -3914,7 +3914,7 @@ colorswatch#editor-color-sample overlay {
 
 colorchooser .popover.osd {
   transition: box-shadow 75ms cubic-bezier(0, 0, 0.2, 1);
-  border-radius: 8;
+  border-radius: 8px;
   box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.2), 0 4px 4px 0 rgba(0, 0, 0, 0.14), 0 1px 6px 0 rgba(0, 0, 0, 0.12), inset 0 1px rgba(255, 255, 255, 0.1);
   background-color: #121212;
 }
@@ -3969,7 +3969,7 @@ decoration:backdrop {
 }
 
 tooltip.csd decoration {
-  border-radius: 8;
+  border-radius: 8px;
   box-shadow: none;
 }
 
@@ -4131,7 +4131,7 @@ popover.emoji-picker .emoji {
 
 popover.emoji-picker .emoji widget {
   transition: all 75ms cubic-bezier(0, 0, 0.2, 1);
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 popover.emoji-picker .emoji widget:hover {
@@ -4683,7 +4683,7 @@ window.background.csd > paned.titlebar > headerbar {
 }
 
 .gedit-search-slider .linked:not(.vertical) > entry {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .gedit-search-slider .linked:not(.vertical) > entry .gedit-search-entry-occurrences-tag {
@@ -4791,7 +4791,7 @@ frame.gedit-map-frame > border:dir(rtl) {
 }
 
 .tweak-group-startup row.tweak-startup {
-  border-radius: 8;
+  border-radius: 8px;
   background-color: transparent;
   background-image: none;
 }
@@ -4899,7 +4899,7 @@ window.background.csd > box.horizontal > stack.background > widget > box.vertica
 window.background.csd > leaflet > stack.background frame.view,
 window.background.csd > hdyleaflet > stack.background frame.view,
 window.background.csd > box.horizontal > stack.background frame.view {
-  border-radius: 8;
+  border-radius: 8px;
   background: none;
 }
 
@@ -4946,7 +4946,7 @@ window.background.csd stack.background clamp.medium frame > box.vertical > box.v
 }
 
 window.background.csd stack.background clamp.medium frame > box.vertical > box.vertical:first-child > list, window.background.csd stack.background clamp.medium frame > box.vertical > box.vertical:first-child > list > row {
-  border-radius: 8 8 0 0;
+  border-radius: 8px 8px 0 0;
 }
 
 window.background.csd stack.background clamp.medium frame > box.vertical > box.vertical:last-child > list {
@@ -4954,7 +4954,7 @@ window.background.csd stack.background clamp.medium frame > box.vertical > box.v
 }
 
 window.background.csd stack.background clamp.medium frame > box.vertical > box.vertical:last-child > list, window.background.csd stack.background clamp.medium frame > box.vertical > box.vertical:last-child > list > row {
-  border-radius: 0 0 8 8;
+  border-radius: 0 0 8px 8px;
 }
 
 dialog.background.csd > box.vertical.dialog-vbox > notebook > stack > box.horizontal > notebook > stack {
@@ -5022,7 +5022,7 @@ tabbox {
 }
 
 tabbox > tab {
-  border-radius: 8 8 0 0;
+  border-radius: 8px 8px 0 0;
   border-bottom: none;
 }
 
@@ -5217,7 +5217,7 @@ popover.popover-selector list {
 }
 
 popover.popover-selector list row {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 popover.popover-selector list row image:dir(ltr) {
@@ -5237,7 +5237,7 @@ popover.popover-selector list row .accel:dir(rtl) {
 }
 
 omnibar.linked:not(.vertical) entry {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 omnibar:not(:hover):not(:active) entry {
@@ -5281,11 +5281,11 @@ popover.messagepopover .popover-action-area button {
 }
 
 popover.messagepopover .popover-action-area button:first-child {
-  border-bottom-left-radius: 8;
+  border-bottom-left-radius: 8px;
 }
 
 popover.messagepopover .popover-action-area button:last-child {
-  border-bottom-right-radius: 8;
+  border-bottom-right-radius: 8px;
 }
 
 popover.messagepopover .popover-content-area {
@@ -5375,7 +5375,7 @@ dockoverlayedge.right-edge docktab:checked {
 
 pillbox {
   background-color: #000000;
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 layoutpane entry.search {
@@ -5803,7 +5803,7 @@ list.categories {
 .transparent-bg + stack overlay > label {
   min-height: 24px;
   padding: 0 4px;
-  border-radius: 8;
+  border-radius: 8px;
   background-color: #030303;
   color: white;
 }
@@ -5989,15 +5989,15 @@ dialog.background.csd > box.vertical.dialog-vbox > notebook:not(.frame), dialog.
 }
 
 dialog.background.csd > box.vertical.dialog-vbox > notebook:not(.frame) .inline-toolbar {
-  border-radius: 0 0 8 8;
+  border-radius: 0 0 8px 8px;
 }
 
 dialog.background.csd stack scrolledwindow.frame {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 dialog.background.csd stack scrolledwindow.frame textview.view {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 dialog.background.csd stack scrolledwindow.frame textview.view > text {
@@ -6009,7 +6009,7 @@ dialog.background.csd stack scrolledwindow.frame treeview.view:not(:hover):not(:
 }
 
 dialog.background.csd stack scrolledwindow viewport.frame.view {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 window.background > deck > box > overlay > stack > leaflet > box > scrolledwindow > viewport > box > stack > scrolledwindow {
@@ -6130,7 +6130,7 @@ window.background > box.vertical > scrolledwindow > widget toolbar button {
 }
 
 window.background > box.vertical > scrolledwindow > widget toolbar button {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 /********
@@ -6247,7 +6247,7 @@ tooltip.background.chromium {
 #MozillaGtkWidget > widget > entry,
 #MozillaGtkWidget > widget > button > button {
   border: 1px solid #1f1f1f;
-  border-radius: 8;
+  border-radius: 8px;
   box-shadow: none;
 }
 
@@ -6358,7 +6358,7 @@ window.background:not(.csd) > window > menu menuitem {
   min-height: 24px;
   min-width: 16px;
   padding: 4px 8px;
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 #ToolboxCommon > #AuxToolbox spinbutton button {
@@ -6373,7 +6373,7 @@ window.background:not(.csd) > window > menu menuitem {
   min-height: 24px;
   min-width: 24px;
   padding: 4px;
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 #CanvasTable button {
@@ -6526,7 +6526,7 @@ stack > scrolledwindow > viewport > box > stack > box > stack > box > box > fram
 stack > scrolledwindow > viewport > box > stack > box > stack > box > box > frame.view > border,
 stack > scrolledwindow > viewport > box > revealer > box > stack > box > box > frame.view,
 stack > scrolledwindow > viewport > box > revealer > box > stack > box > box > frame.view > border {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 stack > scrolledwindow > viewport > box > box > box > frame.view > box > box > list,
@@ -6543,7 +6543,7 @@ stack > scrolledwindow > viewport > box > stack > box > stack > box > box > fram
 stack > scrolledwindow > viewport > box > stack > box > stack > box > box > frame.view > box > box:first-child > list > row,
 stack > scrolledwindow > viewport > box > revealer > box > stack > box > box > frame.view > box > box:first-child > list,
 stack > scrolledwindow > viewport > box > revealer > box > stack > box > box > frame.view > box > box:first-child > list > row {
-  border-radius: 8 8 0 0;
+  border-radius: 8px 8px 0 0;
 }
 
 stack > scrolledwindow > viewport > box > box > box > frame.view > box > box:last-child > list, stack > scrolledwindow > viewport > box > box > box > frame.view > box > box:last-child > list > row,
@@ -6553,7 +6553,7 @@ stack > scrolledwindow > viewport > box > stack > box > stack > box > box > fram
 stack > scrolledwindow > viewport > box > stack > box > stack > box > box > frame.view > box > box:last-child > list > row,
 stack > scrolledwindow > viewport > box > revealer > box > stack > box > box > frame.view > box > box:last-child > list,
 stack > scrolledwindow > viewport > box > revealer > box > stack > box > box > frame.view > box > box:last-child > list > row {
-  border-radius: 0 0 8 8;
+  border-radius: 0 0 8px 8px;
 }
 
 stack > scrolledwindow > viewport > box > box > box > frame.view > box > box:only-child > list, stack > scrolledwindow > viewport > box > box > box > frame.view > box > box:only-child > list > row,
@@ -6563,7 +6563,7 @@ stack > scrolledwindow > viewport > box > stack > box > stack > box > box > fram
 stack > scrolledwindow > viewport > box > stack > box > stack > box > box > frame.view > box > box:only-child > list > row,
 stack > scrolledwindow > viewport > box > revealer > box > stack > box > box > frame.view > box > box:only-child > list,
 stack > scrolledwindow > viewport > box > revealer > box > stack > box > box > frame.view > box > box:only-child > list > row {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 stack > scrolledwindow > viewport > box > box > box > frame.view, stack > scrolledwindow > viewport > box > box > box > frame.view > border,
@@ -6571,7 +6571,7 @@ stack > scrolledwindow > viewport > box > stack > box > box > frame.view,
 stack > scrolledwindow > viewport > box > stack > box > box > frame.view > border,
 stack > scrolledwindow > viewport > box > box > revealer > box > box > frame.view,
 stack > scrolledwindow > viewport > box > box > revealer > box > box > frame.view > border {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 stack > scrolledwindow > viewport > box > box > box > frame.view > box > box > list,
@@ -6585,7 +6585,7 @@ stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box >
 stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box > box:first-child > list > row,
 stack > scrolledwindow > viewport > box > box > revealer > box > box > frame.view > box > box:first-child > list,
 stack > scrolledwindow > viewport > box > box > revealer > box > box > frame.view > box > box:first-child > list > row {
-  border-radius: 8 8 0 0;
+  border-radius: 8px 8px 0 0;
 }
 
 stack > scrolledwindow > viewport > box > box > box > frame.view > box > box:last-child > list, stack > scrolledwindow > viewport > box > box > box > frame.view > box > box:last-child > list > row,
@@ -6593,7 +6593,7 @@ stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box >
 stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box > box:last-child > list > row,
 stack > scrolledwindow > viewport > box > box > revealer > box > box > frame.view > box > box:last-child > list,
 stack > scrolledwindow > viewport > box > box > revealer > box > box > frame.view > box > box:last-child > list > row {
-  border-radius: 0 0 8 8;
+  border-radius: 0 0 8px 8px;
 }
 
 stack > scrolledwindow > viewport > box > box > box > frame.view > box > box:only-child > list, stack > scrolledwindow > viewport > box > box > box > frame.view > box > box:only-child > list > row,
@@ -6601,7 +6601,7 @@ stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box >
 stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box > box:only-child > list > row,
 stack > scrolledwindow > viewport > box > box > revealer > box > box > frame.view > box > box:only-child > list,
 stack > scrolledwindow > viewport > box > box > revealer > box > box > frame.view > box > box:only-child > list > row {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 stack > scrolledwindow > viewport > box > box > box > frame.view > box > revealer > box > box > list,
@@ -6615,7 +6615,7 @@ stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box >
 stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box > revealer:first-child > box > box > list > row,
 stack > scrolledwindow > viewport > box > box > revealer > box > box > frame.view > box > revealer:first-child > box > box > list,
 stack > scrolledwindow > viewport > box > box > revealer > box > box > frame.view > box > revealer:first-child > box > box > list > row {
-  border-radius: 8 8 0 0;
+  border-radius: 8px 8px 0 0;
 }
 
 stack > scrolledwindow > viewport > box > box > box > frame.view > box > revealer:last-child > box > box > list, stack > scrolledwindow > viewport > box > box > box > frame.view > box > revealer:last-child > box > box > list > row,
@@ -6623,27 +6623,27 @@ stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box >
 stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box > revealer:last-child > box > box > list > row,
 stack > scrolledwindow > viewport > box > box > revealer > box > box > frame.view > box > revealer:last-child > box > box > list,
 stack > scrolledwindow > viewport > box > box > revealer > box > box > frame.view > box > revealer:last-child > box > box > list > row {
-  border-radius: 0 0 8 8;
+  border-radius: 0 0 8px 8px;
 }
 
 stack > scrolledwindow > viewport > box > box > widget > overlay > scrolledwindow > viewport > grid > box > frame, stack > scrolledwindow > viewport > box > box > widget > overlay > scrolledwindow > viewport > grid > box > frame > border {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 stack > scrolledwindow > viewport > box > box > widget > overlay > scrolledwindow > viewport > grid > box > frame > list {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 stack > scrolledwindow > viewport > box > box > widget > overlay > scrolledwindow > viewport > grid > box > frame > list > row:first-child {
-  border-radius: 8 8 0 0;
+  border-radius: 8px 8px 0 0;
 }
 
 stack > scrolledwindow > viewport > box > box > widget > overlay > scrolledwindow > viewport > grid > box > frame > list > row:last-child {
-  border-radius: 0 0 8 8;
+  border-radius: 0 0 8px 8px;
 }
 
 stack > scrolledwindow > viewport > box > stack > box > box > frame.view, stack > scrolledwindow > viewport > box > stack > box > box > frame.view > border {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 stack > scrolledwindow > viewport > box > stack > box > box > frame.view frame.view {
@@ -6651,20 +6651,20 @@ stack > scrolledwindow > viewport > box > stack > box > box > frame.view frame.v
 }
 
 stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box > scrolledwindow > viewport.frame > box > list {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box > scrolledwindow > viewport.frame > box > list > row:first-child {
-  border-radius: 8 8 0 0;
+  border-radius: 8px 8px 0 0;
 }
 
 stack > scrolledwindow > viewport > box > stack > box > box > frame.view > box > scrolledwindow > viewport.frame > box > list > row:last-child {
-  border-radius: 0 0 8 8;
+  border-radius: 0 0 8px 8px;
 }
 
 stack > scrolledwindow > viewport > box > widget > box > frame.view, stack > scrolledwindow > viewport > box > widget > box > frame.view > border,
 stack > scrolledwindow > viewport > box > widget > box > frame.view > widget > box > box > list {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 stack > scrolledwindow > viewport > box #c_box notebook {
@@ -7062,7 +7062,7 @@ na-tray-applet {
  * CAJA File manager *
  *********************/
 .caja-navigation-window button.toggle.image-button {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .caja-pathbar button {
@@ -7094,13 +7094,13 @@ na-tray-applet {
 }
 
 .caja-canvas-item {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .caja-desktop.view .entry,
 .caja-navigation-window .view .entry {
   border: none;
-  border-radius: 8;
+  border-radius: 8px;
   background-color: rgba(255, 255, 255, 0.04);
   background-image: none;
   color: white;
@@ -7214,7 +7214,7 @@ na-tray-applet {
 
 /* multimedia OSD */
 MsdOsdWindow.background.osd {
-  border-radius: 8;
+  border-radius: 8px;
   background-color: rgba(0, 0, 0, 0.9);
   color: white;
 }
@@ -7238,7 +7238,7 @@ MsdOsdWindow.background.osd .progressbar {
 
 .budgie-popover {
   border: none;
-  border-radius: 8;
+  border-radius: 8px;
   box-shadow: 0 3px 3px -2px rgba(0, 0, 0, 0.2), 0 3px 3px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
   background-color: #0F0F0F;
   border-color: #0F0F0F;
@@ -7338,12 +7338,12 @@ MsdOsdWindow.background.osd .progressbar {
 
 .budgie-popover scrolledwindow.sidebar:not(.categories) list {
   background-color: rgba(255, 255, 255, 0.04);
-  border-radius: 4;
+  border-radius: 4px;
   padding: 3px;
 }
 
 .budgie-popover scrolledwindow.sidebar:not(.categories) list > row.activatable {
-  border-radius: 2;
+  border-radius: 2px;
   padding: 6px 8px;
 }
 
@@ -7358,7 +7358,7 @@ MsdOsdWindow.background.osd .progressbar {
 }
 
 .budgie-popover scrolledwindow.sidebar + separator + scrolledwindow list > row.activatable {
-  border-radius: 4;
+  border-radius: 4px;
 }
 
 .budgie-popover.budgie-menu .container {
@@ -7439,7 +7439,7 @@ MsdOsdWindow.background.osd .progressbar {
 .budgie-popover.user-menu > frame.container > box.vertical row.activatable:first-child {
   margin-bottom: 3px;
   outline-width: 0;
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .budgie-popover.user-menu > frame.container > box.vertical row.activatable:first-child button.indicator-item {
@@ -7552,7 +7552,7 @@ MsdOsdWindow.background.osd .progressbar {
   min-height: 24px;
   min-width: 24px;
   padding: 0;
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .budgie-panel {
@@ -7809,7 +7809,7 @@ frame.raven-frame > border {
   background-color: #121212;
   box-shadow: 0 8px 6px -5px rgba(0, 0, 0, 0.2), 0 16px 16px 2px rgba(0, 0, 0, 0.14), 0 6px 18px 5px rgba(0, 0, 0, 0.12);
   margin: 8px 6px 6px;
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .raven scrollbar {
@@ -7912,7 +7912,7 @@ calendar.raven-calendar {
 }
 
 calendar.raven-calendar:selected {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .raven-mpris {
@@ -7931,7 +7931,7 @@ calendar.raven-calendar:selected {
 image.raven-mpris {
   background-color: rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.7);
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 .raven-notifications-view > .raven-background > viewport.frame {
@@ -7956,7 +7956,7 @@ image.raven-mpris {
   border: none;
   padding: 6px 6px 6px 12px;
   margin: 3px;
-  border-radius: 8;
+  border-radius: 8px;
   background-color: rgba(255, 255, 255, 0.04);
 }
 
@@ -7974,7 +7974,7 @@ image.raven-mpris {
 }
 
 .raven-notifications-group list > row {
-  border-radius: 8;
+  border-radius: 8px;
   padding: 6px;
 }
 
@@ -8142,15 +8142,15 @@ image.raven-mpris {
 }
 
 .budgie-settings-window buttonbox.inline-toolbar button {
-  border-radius: 8;
+  border-radius: 8px;
 }
 
 button.centerbutton:first-child {
-  border-radius: 8 0 0 8;
+  border-radius: 8px 0 0 8px;
 }
 
 button.centerbutton:last-child {
-  border-radius: 0 8 8 0;
+  border-radius: 0 8px 8px 0;
 }
 
 /**************
@@ -8229,7 +8229,7 @@ XfdesktopIconView.view .rubberband {
 
 #xfwm-tabwin {
   padding: 12px;
-  border-radius: 8;
+  border-radius: 8px;
   -XfwmTabwinWidget-icon-size: 64px;
   -XfwmTabwinWidget-preview-size: 64px;
 }
@@ -8480,7 +8480,7 @@ dialog.xfsm-logout-dialog {
 #shutdown_dialog,
 #restart_dialog {
   margin: 0;
-  border-radius: 8;
+  border-radius: 8px;
   box-shadow: none;
   background-color: #121212;
 }
@@ -8555,7 +8555,7 @@ dialog.xfsm-logout-dialog {
 }
 
 .nemo-window .nemo-window-pane widget.entry {
-  border-radius: 8;
+  border-radius: 8px;
   background-color: rgba(255, 255, 255, 0.04);
 }
 

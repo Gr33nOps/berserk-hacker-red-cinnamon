@@ -14,6 +14,7 @@ done < <(find "$ROOT" -type f \( -name '*.sh' -o -perm /111 \) -print0)
 
 python3 -m compileall -q "$ROOT/icons" "$ROOT/widgets" "$ROOT/scripts"
 python3 "$ROOT/tests/repository-check.py"
+python3 "$ROOT/tests/test_behaviour.py"
 "$ROOT/scripts/normalize-palette.py" --check
 
 if command -v shellcheck >/dev/null 2>&1; then

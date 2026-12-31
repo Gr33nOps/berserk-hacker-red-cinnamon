@@ -21,14 +21,22 @@ systemctl --user status hacker-conky.service
 journalctl --user -u hacker-conky.service -n 30 --no-pager
 ```
 
+## Conky shows the wrong network
+
+It picks the active connection when it starts. After switching between Wi-Fi
+and a cable, restart it:
+
+```bash
+systemctl --user restart hacker-conky.service
+```
+
 ## New app icon is not red
 
 ```bash
 systemctl --user start red-icon-overlay.service
 ```
 
-Then reopen the menu. Conky may briefly restart while Cinnamon refreshes; its
-separate service brings it back automatically.
+Then reopen the menu.
 
 ## Plank is missing
 

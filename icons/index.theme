@@ -1,7 +1,7 @@
 [Icon Theme]
 Name=Hacker Red Universal
 Comment=Automatically maintained crimson application icon overlay
-Inherits=Tela-circle-red-dark,Tela-circle-red,Red-Adwaita,Red-ePapirus,hicolor
+Inherits=Tela-circle-red-dark,Tela-circle-red,Red-Adwaita,Red-ePapirus,Mint-Y-Red,Mint-Y,Adwaita,hicolor
 Directories=apps/256x256,categories/256x256,places/256x256,actions/256x256,devices/256x256,mimetypes/256x256
 
 [apps/256x256]

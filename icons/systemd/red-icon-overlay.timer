@@ -2,10 +2,10 @@
 Description=Periodically reconcile the Hacker Red application icon overlay
 
 [Timer]
-OnBootSec=2min
-OnUnitActiveSec=15min
+# The .path unit handles new apps at once; this is only a safety net.
+OnBootSec=5min
+OnUnitActiveSec=12h
 RandomizedDelaySec=2min
-Persistent=true
 Unit=red-icon-overlay.service
 
 [Install]

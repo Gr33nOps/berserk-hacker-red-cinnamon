@@ -86,6 +86,19 @@ if ((${#missing_packages[@]})); then
     die "missing packages: ${missing_packages[*]} (install them first, then run this again)"
 fi
 
+if $WITH_WIDGETS && ! python3 - >/dev/null 2>&1 <<'PY'
+import cairo, gi
+gi.require_version("Gtk", "3.0")
+gi.require_foreign("cairo")
+from gi.repository import Gtk
+PY
+then
+    die "widgets need python3-gi, python3-gi-cairo and gir1.2-gtk-3.0"
+fi
+if $WITH_WIDGETS && ! python3 -c 'import gi; gi.require_version("Wnck", "3.0")' >/dev/null 2>&1; then
+    warn "gir1.2-wnck-3.0 is missing; widgets will not pause when windows cover them"
+fi
+
 if $WITH_ICONS && ! python3 -c 'import gi; from PIL import Image' >/dev/null 2>&1; then
     die "red icons need python3-gi and python3-pil"
 fi
@@ -135,9 +148,15 @@ if [[ -n $BRAND_LOGO ]]; then
     brand_value=$brand_target
 fi
 cinnamenu_target="$CONFIG_HOME/cinnamon/spices/Cinnamenu@json/3.json"
+cinnamenu_ours=false
+if [[ -s $cinnamenu_target ]] && grep -q $'^cinnamenu-settings\t' "$BACKUP_DIR/metadata.tsv" 2>/dev/null; then
+    cinnamenu_ours=true
+fi
 backup_target "$cinnamenu_target" cinnamenu-settings
 run install -d "$(dirname "$cinnamenu_target")"
-if $DRY_RUN; then
+if $cinnamenu_ours && [[ -z $BRAND_LOGO ]]; then
+    ok "Keeping your current Cinnamenu favorites and settings"
+elif $DRY_RUN; then
     printf '  [dry-run] install sanitized Cinnamenu settings\n'
 else
     sed "s|__BRAND_ICON__|$brand_value|g" "$ROOT/cinnamon/cinnamenu-settings.json" > "$cinnamenu_target"
@@ -147,7 +166,11 @@ if $WITH_ICONS; then
     info "Installing future-proof application icon overlay"
     icon_theme="$DATA_HOME/icons/Hacker-Red-Universal"
     backup_target "$icon_theme" icon-theme
-    remove_target "$icon_theme"
+    # On an upgrade keep the generated icons; the generator only redraws what
+    # changed, and its state file is needed to undo launcher edits.
+    if ! grep -qx 'Name=Hacker Red Universal' "$icon_theme/index.theme" 2>/dev/null; then
+        remove_target "$icon_theme"
+    fi
     run install -d "$icon_theme/apps/256x256"
     run install -m 0644 "$ROOT/icons/index.theme" "$icon_theme/index.theme"
     install_file "$ROOT/icons/redify-app-icons.py" "$HOME/.local/bin/hacker-red-icon-overlay" 0755 icon-generator
@@ -162,19 +185,8 @@ if $WITH_WIDGETS; then
     install_tree "$ROOT/widgets/scripts" "$widget_root/scripts" widget-scripts
     install_file "$ROOT/widgets/widgets-start.sh" "$widget_root/widgets-start.sh" 0755 widget-launcher
     install_file "$ROOT/widgets/conky-start.sh" "$widget_root/conky-start.sh" 0755 conky-launcher
-    net_iface=$(ip route show default 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="dev"){print $(i+1); exit}}')
-    if [[ -z $net_iface ]]; then
-        net_iface=$(find /sys/class/net -mindepth 1 -maxdepth 1 -printf '%f\n' | grep -v '^lo$' | head -n 1)
-    fi
-    [[ -n $net_iface ]] || net_iface=lo
-    conky_target="$CONFIG_HOME/$PROJECT_ID/conky.conf"
-    backup_target "$conky_target" conky-config
-    run install -d "$(dirname "$conky_target")"
-    if $DRY_RUN; then
-        printf '  [dry-run] render Conky for interface %s\n' "$net_iface"
-    else
-        sed "s/__NET_IFACE__/$net_iface/g" "$ROOT/widgets/conky.conf.in" > "$conky_target"
-    fi
+    # conky-start.sh fills in the network interface each time it starts.
+    install_file "$ROOT/widgets/conky.conf.in" "$CONFIG_HOME/$PROJECT_ID/conky.conf" 0644 conky-config
     for unit in hacker-widgets.service hacker-conky.service hidamari-clickthrough.service; do
         install_file "$ROOT/widgets/systemd/$unit" "$CONFIG_HOME/systemd/user/$unit" 0644 "widget-unit-${unit%.service}"
     done
@@ -271,10 +283,10 @@ fi
 
 custom_shortcuts=()
 if $WITH_ROFI; then
-    custom_shortcuts+=(custom0 custom1)
+    custom_shortcuts+=(custom900 custom901)
     for tuple in \
-        "custom0|Hacker Red launcher|$HOME/.local/bin/hacker-launcher|['<Super>space']" \
-        "custom1|Hacker Red power menu|$HOME/.local/bin/hacker-power-menu|['<Super>Escape']"; do
+        "custom900|Hacker Red launcher|$HOME/.local/bin/hacker-launcher|['<Super>space']" \
+        "custom901|Hacker Red power menu|$HOME/.local/bin/hacker-power-menu|['<Super>Escape']"; do
         IFS='|' read -r id name command binding <<< "$tuple"
         schema="org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/$id/"
         setting "$schema" name "'$name'"; setting "$schema" command "'$command'"; setting "$schema" binding "$binding"
@@ -286,34 +298,49 @@ if $WITH_ROFI; then
     fi
 fi
 if $WITH_TERMINAL; then
-    custom_shortcuts+=(custom2 custom3)
+    custom_shortcuts+=(custom902 custom903)
     terminal_command=ghostty
     command -v ghostty >/dev/null 2>&1 || terminal_command=x-terminal-emulator
     for tuple in \
-        "custom2|Terminal|$terminal_command|['<Super>Return']" \
-        "custom3|Hacker Red visualizer|$HOME/.local/bin/hacker-cava|['<Super><Alt>m']"; do
+        "custom902|Terminal|$terminal_command|['<Super>Return']" \
+        "custom903|Hacker Red visualizer|$HOME/.local/bin/hacker-cava|['<Super><Alt>m']"; do
         IFS='|' read -r id name command binding <<< "$tuple"
         schema="org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/$id/"
         setting "$schema" name "'$name'"; setting "$schema" command "'$command'"; setting "$schema" binding "$binding"
     done
 fi
-custom_shortcuts+=(custom4)
-schema="org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom4/"
+custom_shortcuts+=(custom904)
+schema="org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom904/"
 setting "$schema" name "'Area screenshot'"
 setting "$schema" command "'$HOME/.local/bin/hacker-screenshot'"
 setting "$schema" binding "['<Super><Shift>s']"
 if $WITH_ROFI; then
-    custom_shortcuts+=(custom5)
-    schema="org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom5/"
+    custom_shortcuts+=(custom905)
+    schema="org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom905/"
     setting "$schema" name "'Clipboard editor'"
     setting "$schema" command "'$HOME/.local/bin/hacker-clipboard'"
     setting "$schema" binding "['<Super><Shift>v']"
 fi
-custom_shortcuts+=(custom6)
-schema="org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom6/"
+custom_shortcuts+=(custom906)
+schema="org.cinnamon.desktop.keybindings.custom-keybinding:/org/cinnamon/desktop/keybindings/custom-keybindings/custom906/"
 setting "$schema" name "'Color picker'"
 setting "$schema" command "'$HOME/.local/bin/hacker-color-picker'"
 setting "$schema" binding "['<Super><Shift>c']"
+# Keep shortcuts the user made; drop only the ones this project created,
+# including the custom0..custom6 ids used before 1.6.0.
+shortcut_path=/org/cinnamon/desktop/keybindings/custom-keybindings
+while IFS= read -r id; do
+    [[ -n $id && $id != __dummy__ ]] || continue
+    [[ " ${custom_shortcuts[*]} " == *" $id "* ]] && continue
+    old_command=$(dconf read "$shortcut_path/$id/command")
+    old_name=$(dconf read "$shortcut_path/$id/name")
+    if [[ $old_command == "'$HOME/.local/bin/hacker-"* ]] ||
+        [[ $id == custom2 && $old_name == "'Terminal'" && $old_command =~ ^\'(ghostty|x-terminal-emulator)\'$ ]]; then
+        run dconf reset -f "$shortcut_path/$id/"
+        continue
+    fi
+    custom_shortcuts+=("$id")
+done < <(gsettings get org.cinnamon.desktop.keybindings custom-list | grep -oE "'[^']+'" | tr -d "'")
 shortcut_value="[]"
 if ((${#custom_shortcuts[@]})); then
     printf -v shortcut_value "'%s', " "${custom_shortcuts[@]}"
@@ -327,17 +354,23 @@ if $WITH_PLANK && gsettings list-schemas | grep -qx net.launchpad.plank.dock.set
 fi
 
 if ! $DRY_RUN; then
+    # Setting an unchanged theme name does nothing, so ask Cinnamon to re-read it.
+    gdbus call --session --dest org.Cinnamon --object-path /org/Cinnamon \
+        --method org.Cinnamon.ReloadTheme >/dev/null 2>&1 || true
     systemctl --user daemon-reload
     if $WITH_ICONS; then
         systemctl --user enable --now red-icon-overlay.path red-icon-overlay.timer
-        systemctl --user start red-icon-overlay.service
+        systemctl --user restart red-icon-overlay.timer
+        # The first run can take a while; do not hold up the installer.
+        systemctl --user start --no-block red-icon-overlay.service
     fi
     if $WITH_WIDGETS; then
         systemctl --user enable hacker-widgets.service hacker-conky.service
         systemctl --user restart hacker-widgets.service hacker-conky.service
         if pgrep -f '(^|/)hidamari($| )' >/dev/null || \
             { command -v flatpak >/dev/null 2>&1 && flatpak info io.github.jeffshee.Hidamari >/dev/null 2>&1; }; then
-            systemctl --user enable --now hidamari-clickthrough.service
+            systemctl --user enable hidamari-clickthrough.service
+            systemctl --user restart hidamari-clickthrough.service
         fi
     fi
     printf '%s\n' "$ROOT" > "$STATE_ROOT/installed-from"

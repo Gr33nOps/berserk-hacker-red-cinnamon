@@ -18,8 +18,12 @@ It includes:
 - screenshot, clipboard and color-picker helpers
 - a few Cinnamon and Nemo settings
 
-Conky has its own user service and restarts automatically if an X11 or
-Cinnamon refresh closes it.
+Conky and the widgets have their own user services and restart automatically
+if an X11 or Cinnamon refresh closes them.
+
+It is built to be easy on laptops: the widgets react to events instead of
+polling, the Matrix rain stops while a window covers it or the screen is
+locked, and everything refreshes less often on battery.
 
 ### Terminal
 
@@ -41,7 +45,8 @@ Install the packages used by the main setup:
 ```bash
 sudo apt install conky-all rofi cava neofetch xdotool wmctrl plank \
   btop gnome-screenshot xclip zenity x11-xserver-utils \
-  python3-gi python3-pil gir1.2-gtk-3.0 fonts-inter
+  python3-gi python3-gi-cairo python3-pil gir1.2-gtk-3.0 \
+  gir1.2-wnck-3.0 fonts-inter
 ```
 
 These are optional extras for MPD music, shell aliases, Hidamari integration,
@@ -88,6 +93,9 @@ Log out and back in once after installing if Cinnamon has not refreshed yet.
 --no-icons
 --no-cursor
 ```
+
+To upgrade, run `git pull` and `./install.sh` again. Your menu favorites, menu
+logo and own keyboard shortcuts are kept.
 
 The installer makes a backup before changing anything. Check the setup with:
 

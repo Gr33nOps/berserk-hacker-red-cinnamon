@@ -2,13 +2,15 @@
 Description=Red desktop widgets
 After=default.target
 ConditionPathExists=%h/.local/lib/berserk-hacker-red-cinnamon/widgets/widgets-start.sh
+# Keep retrying: the X display may appear a few seconds after login starts.
+StartLimitIntervalSec=0
 
 [Service]
-Type=oneshot
+Type=simple
 ExecStart=%h/.local/lib/berserk-hacker-red-cinnamon/widgets/widgets-start.sh
-RemainAfterExit=yes
-# The launcher exits after starting the widgets; do not terminate the panels.
-KillMode=process
+Restart=always
+RestartSec=3
+Nice=5
 
 [Install]
 WantedBy=default.target

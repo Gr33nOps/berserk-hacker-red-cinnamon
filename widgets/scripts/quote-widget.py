@@ -2,6 +2,7 @@
 """A transparent local-day quote widget with a reliable offline rotation."""
 
 import json
+import threading
 from datetime import date
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -10,6 +11,8 @@ import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, Gtk, Pango
+
+from widget_common import place_in_stack
 
 
 CACHE = Path.home() / ".cache" / "hacker-widgets" / "daily-quote.json"
@@ -94,14 +97,16 @@ class QuoteWidget(Gtk.Window):
         self.set_skip_taskbar_hint(True)
         self.set_skip_pager_hint(True)
         self.set_accept_focus(False)
+        # Set on the GTK window so the state is still applied when it is mapped:
+        # every workspace, and never on top of open apps.
+        self.stick()
+        self.set_keep_below(True)
         visual = self.get_screen().get_rgba_visual()
         if visual:
             self.set_visual(visual)
         self.set_app_paintable(True)
         self.set_size_request(320, 110)
-        screen_height = self.get_screen().get_height()
-        stack_top = 32 + (screen_height - 32 - 458) // 2
-        self.move(14, stack_top + 348)
+        place_in_stack(self, 348)
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         box.set_margin_start(8)
@@ -135,29 +140,34 @@ class QuoteWidget(Gtk.Window):
         Gtk.StyleContext.add_provider_for_screen(
             Gdk.Screen.get_default(), provider,
             Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1000)
-        self.connect("realize", self._pin)
         self.shown_date = None
         self.refresh()
         # Check the local date frequently; the cache prevents network traffic
         # after the day's single quote has been chosen.
         GLib.timeout_add_seconds(60, self.refresh)
 
-    def _pin(self, _widget):
-        window = self.get_window()
-        if window:
-            window.stick()
-
     def refresh(self):
-        today = date.today().isoformat()
-        if self.shown_date == today:
-            return True
-        entry = load_quote()
+        today = date.today()
+        if self.shown_date != today.isoformat():
+            # Show something at once; the web request must not freeze the panel.
+            self._show(offline_quote(today))
+            threading.Thread(target=self._load, daemon=True).start()
+        return True
+
+    def _load(self):
+        try:
+            entry = load_quote()
+        except OSError:
+            return  # The cache is not writable; the offline quote stays up.
+        GLib.idle_add(self._show, entry)
+
+    def _show(self, entry):
         self.quote.set_text(f'“{entry["quote"]}”')
         source = entry.get("source", "Daily rotation")
         self.author.set_text(
             f'— {entry["author"]} · {source}' if entry["author"] else source)
         self.shown_date = entry["date"]
-        return True
+        return False
 
 
 if __name__ == "__main__":

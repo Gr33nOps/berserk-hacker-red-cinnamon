@@ -4,10 +4,13 @@
 from __future__ import annotations
 
 import fcntl
+import hashlib
+import io
 import json
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import gi
@@ -188,37 +191,32 @@ def source_index(needed_names: set[str]) -> tuple[dict[str, Path], dict[str, Pat
     Walking directory entries is cheap; resolving and retaining every icon in
     every installed theme is not. This keeps periodic reconciliation fast.
     """
-    exact: dict[str, Path] = {}
-    folded: dict[str, Path] = {}
+    best: dict[str, tuple[tuple[int, int, int], Path]] = {}
+    best_folded: dict[str, tuple[tuple[int, int, int], Path]] = {}
     needed_folded = {name.casefold() for name in needed_names}
     excluded = {str(root) for root in EXCLUDED_THEME_ROOTS}
-    for directory in SOURCE_DIRS:
+    for directory in SOURCE_DIRS if needed_names else ():
         if not directory.exists() or path_is_excluded(directory):
             continue
-        try:
-            for dirpath, dirnames, filenames in os.walk(directory):
-                dirnames[:] = [name for name in dirnames
-                               if str(Path(dirpath) / name) not in excluded]
-                for filename in filenames:
-                    path = Path(dirpath) / filename
-                    if path.suffix.lower() not in IMAGE_SUFFIXES:
-                        continue
-                    names = {path.stem, path.name}
-                    if not any(name in needed_names or name.casefold() in needed_folded
-                               for name in names):
-                        continue
-                    score = source_score(path)
-                    for name in names:
-                        previous = exact.get(name)
-                        if previous is None or score > source_score(previous):
-                            exact[name] = path
-                        lower = name.casefold()
-                        previous_folded = folded.get(lower)
-                        if previous_folded is None or score > source_score(previous_folded):
-                            folded[lower] = path
-        except OSError:
-            continue
-    return exact, folded
+        # Plain strings here: this visits every icon of every installed theme.
+        for dirpath, dirnames, filenames in os.walk(directory):
+            dirnames[:] = [name for name in dirnames
+                           if f"{dirpath}/{name}" not in excluded]
+            for filename in filenames:
+                stem, suffix = os.path.splitext(filename)
+                if (stem.casefold() not in needed_folded
+                        and filename.casefold() not in needed_folded):
+                    continue
+                if suffix.lower() not in IMAGE_SUFFIXES:
+                    continue
+                path = Path(dirpath, filename)
+                score = source_score(path)
+                for name in (stem, filename):
+                    for table, key in ((best, name), (best_folded, name.casefold())):
+                        if key not in table or score > table[key][0]:
+                            table[key] = (score, path)
+    return ({name: path for name, (_score, path) in best.items()},
+            {name: path for name, (_score, path) in best_folded.items()})
 
 
 def flatpak_source(desktop_file: Path, icon: str) -> Path | None:
@@ -260,16 +258,14 @@ def tint(source: Path, destination: Path) -> bool:
     temporary = destination.with_suffix(".tmp.png")
     try:
         pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(source), 256, 256, True)
-        pixbuf.savev(str(temporary), "png", [], [])
-        image = Image.open(temporary).convert("RGBA")
-        output = []
-        for red, green, blue, alpha in image.getdata():
-            luminance = (red * .2126 + green * .7152 + blue * .0722) / 255
-            # surface-3 (#2b0e15) → focus crimson (#ff3347)
-            output.append((int(43 + 212 * luminance),
-                           int(14 + 37 * luminance),
-                           int(21 + 50 * luminance), alpha))
-        image.putdata(output)
+        _ok, data = pixbuf.save_to_bufferv("png", [], [])
+        image = Image.open(io.BytesIO(data)).convert("RGBA")
+        luminance = image.convert("RGB").convert("L", (.2126, .7152, .0722, 0))
+        # surface-3 (#2b0e15) → focus crimson (#ff3347)
+        channels = [luminance.point([int(low + span * value / 255)
+                                     for value in range(256)])
+                    for low, span in ((43, 212), (14, 37), (21, 50))]
+        image = Image.merge("RGBA", (*channels, image.getchannel("A")))
         image.save(temporary)
         temporary.replace(destination)
         return True
@@ -321,31 +317,93 @@ def source_signature(source: Path | None) -> dict:
                 "source_size": None}
 
 
+def digest(contents: str) -> str:
+    return hashlib.sha256(contents.encode()).hexdigest()
+
+
+def is_our_copy(path: Path, record: dict | None) -> bool:
+    """True only for a launcher this script created and nobody edited since."""
+    if not record:
+        return False
+    try:
+        return digest(path.read_text(errors="ignore")) == record["sha256"]
+    except OSError:
+        return False
+
+
+def drop_stale_copies(copies: dict[str, dict]) -> None:
+    """Forget edited copies, and remove copies of apps that were uninstalled."""
+    for name, record in list(copies.items()):
+        override = LAUNCHER_DIRS[0] / name
+        if not is_our_copy(override, record):
+            del copies[name]
+        elif not Path(record["source"]).is_file():
+            override.unlink(missing_ok=True)
+            del copies[name]
+
+
 def override_absolute_icon(desktop_file: Path, original_icon: str,
-                           icon_key: str) -> bool:
+                           icon_key: str, copies: dict[str, dict]) -> bool:
     expanded = Path(os.path.expanduser(os.path.expandvars(original_icon)))
     if not (expanded.is_absolute() or "/" in original_icon):
         return False
-    override = HOME / ".local/share/applications" / desktop_file.name
+    override = LAUNCHER_DIRS[0] / desktop_file.name
     try:
         contents = desktop_file.read_text(errors="ignore")
+        marker = f"{ORIGINAL_ICON_KEY}={original_icon}"
         if ORIGINAL_ICON_KEY in contents:
             contents = re.sub(rf"^{re.escape(ORIGINAL_ICON_KEY)}=.*$",
-                              f"{ORIGINAL_ICON_KEY}={original_icon}", contents,
+                              lambda _match: marker, contents,
                               count=1, flags=re.MULTILINE)
         else:
             contents = contents.replace(
-                "[Desktop Entry]",
-                f"[Desktop Entry]\n{ORIGINAL_ICON_KEY}={original_icon}", 1)
-        contents = re.sub(r"^Icon=.*$", f"Icon={icon_key}", contents,
-                          count=1, flags=re.MULTILINE)
+                "[Desktop Entry]", f"[Desktop Entry]\n{marker}", 1)
+        contents = re.sub(r"^Icon=.*$", lambda _match: f"Icon={icon_key}",
+                          contents, count=1, flags=re.MULTILINE)
         override.parent.mkdir(parents=True, exist_ok=True)
         if not override.exists() or override.read_text(errors="ignore") != contents:
             override.write_text(contents)
+        if desktop_file != override:
+            copies[override.name] = {"source": str(desktop_file),
+                                     "sha256": digest(contents)}
         return True
     except OSError as error:
         print(f"warning: could not create launcher override for {desktop_file}: {error}")
         return False
+
+
+def restore_launchers() -> int:
+    """Undo every launcher change; used by uninstall.sh."""
+    copies = load_state().get("copies", {})
+    restored = 0
+    for path in sorted(LAUNCHER_DIRS[0].glob("*.desktop")):
+        original = desktop_fields(path).get(ORIGINAL_ICON_KEY)
+        if not original:
+            continue
+        if is_our_copy(path, copies.get(path.name)):
+            path.unlink()
+        else:
+            contents = path.read_text(errors="ignore")
+            contents = re.sub(rf"^{re.escape(ORIGINAL_ICON_KEY)}=.*\n", "",
+                              contents, count=1, flags=re.MULTILINE)
+            contents = re.sub(r"^Icon=.*$", lambda _match: f"Icon={original}",
+                              contents, count=1, flags=re.MULTILINE)
+            path.write_text(contents)
+        restored += 1
+    print(f"red icon overlay: {restored} launchers restored")
+    return 0
+
+
+def unchanged(previous: dict | None, expected: dict) -> bool:
+    """True when the earlier output for this icon is still up to date."""
+    if not previous or not previous.get("source"):
+        return False
+    if any(previous.get(key) != value for key, value in expected.items()):
+        return False
+    signature = source_signature(Path(previous["source"]))
+    return (signature["source_mtime_ns"] is not None
+            and all(previous.get(key) == value for key, value in signature.items())
+            and Path(expected["destination"]).is_file())
 
 
 def refresh_cache() -> None:
@@ -362,75 +420,101 @@ def main() -> int:
         (THEME / context / "256x256").mkdir(parents=True, exist_ok=True)
     state = load_state()
     previous_apps = state.get("apps", {})
+    previous_ui = state.get("ui", {})
+    copies = dict(state.get("copies", {}))
+    drop_stale_copies(copies)
     next_apps: dict[str, dict] = {}
-    groups = launcher_groups()
-    prepared: list[tuple[str, list[Path], dict[str, str], str]] = []
-    needed_names: set[str] = {
-        name for names in UI_OVERRIDES.values() for name in names
-    }
-    for desktop_id, paths in sorted(groups.items()):
-        fields = desktop_fields(paths[0])
-        if fields.get("Type", "Application") != "Application" or not fields.get("Icon"):
-            continue
-        original_icon = original_icon_for(paths, fields)
-        prepared.append((desktop_id, paths, fields, original_icon))
-        needed_names.update({original_icon, Path(original_icon).name,
-                             Path(original_icon).stem})
-    exact, folded = source_index(needed_names)
+    next_ui: dict[str, dict] = {}
     total = generated = reused = generic = failed = overrides = 0
 
+    # First decide what really changed. Usually nothing did, and the slow walk
+    # through every installed icon theme can be skipped.
+    needed_names: set[str] = set()
+    pending_ui: list[tuple[str, str, dict]] = []
     for context, names in UI_OVERRIDES.items():
         for name in names:
-            source = exact.get(name) or folded.get(name.casefold())
-            destination = THEME / context / "256x256" / f"{name}.png"
-            success = tint(source, destination) if source else generic_red_icon(name, destination)
-            if not success:
-                failed += 1
+            key = f"{context}/{name}"
+            expected = {"destination": str(THEME / context / "256x256" / f"{name}.png")}
+            if unchanged(previous_ui.get(key), expected):
+                next_ui[key] = previous_ui[key]
+            else:
+                pending_ui.append((key, name, expected))
+                needed_names.add(name)
 
-    for desktop_id, paths, fields, original_icon in prepared:
+    pending_apps: list[tuple[str, Path, str, dict]] = []
+    for desktop_id, paths in sorted(launcher_groups().items()):
+        if desktop_id in copies:
+            # Follow the packaged launcher, so app updates reach our copy.
+            paths = [Path(copies[desktop_id]["source"])]
         primary = paths[0]
+        fields = desktop_fields(primary)
+        if fields.get("Type", "Application") != "Application" or not fields.get("Icon"):
+            continue
         total += 1
+        original_icon = original_icon_for(paths, fields)
         icon_key = safe_icon_key(normalized_icon_key(original_icon, desktop_id), desktop_id)
-        destination = TARGET / f"{icon_key}.png"
-        source = resolve_source(primary, original_icon, exact, folded)
-        signature = {
+        overrides += int(override_absolute_icon(primary, original_icon, icon_key, copies))
+        expected = {
             "desktop": str(primary),
-            "desktop_mtime_ns": primary.stat().st_mtime_ns,
             "original_icon": original_icon,
             "icon_key": icon_key,
-            "destination": str(destination),
-            **source_signature(source),
+            "destination": str(TARGET / f"{icon_key}.png"),
         }
-        previous = previous_apps.get(desktop_id)
-
-        if previous == signature and destination.is_file():
+        if unchanged(previous_apps.get(desktop_id), expected):
+            next_apps[desktop_id] = previous_apps[desktop_id]
             reused += 1
-            success = True
-        elif source is not None:
+            continue
+        pending_apps.append((desktop_id, primary, original_icon, expected))
+        needed_names.update({original_icon, Path(original_icon).name,
+                             Path(original_icon).stem})
+
+    exact, folded = source_index(needed_names)
+    changed = False
+
+    for key, name, expected in pending_ui:
+        source = exact.get(name) or folded.get(name.casefold())
+        destination = Path(expected["destination"])
+        success = tint(source, destination) if source else generic_red_icon(name, destination)
+        if success:
+            changed = True
+            next_ui[key] = {**expected, **source_signature(source)}
+        else:
+            failed += 1
+
+    for desktop_id, primary, original_icon, expected in pending_apps:
+        destination = Path(expected["destination"])
+        source = resolve_source(primary, original_icon, exact, folded)
+        if source is not None:
             success = tint(source, destination)
             generated += int(success)
-        elif original_icon.startswith("hacker-red-") and destination.is_file():
-            # Preserve valid output from releases that did not record sources.
+            changed |= success
+        elif destination.is_file():
+            # Keep earlier artwork instead of redrawing the same fallback.
             success = True
             reused += 1
         else:
-            success = generic_red_icon(icon_key, destination)
+            success = generic_red_icon(expected["icon_key"], destination)
             generic += int(success)
-
-        if not success:
+            changed |= success
+        if success:
+            next_apps[desktop_id] = {**expected, **source_signature(source)}
+        else:
             failed += 1
-            continue
-        next_apps[desktop_id] = signature
-        overrides += int(override_absolute_icon(primary, original_icon, icon_key))
 
     live_destinations = {entry["destination"] for entry in next_apps.values()}
     for old_entry in previous_apps.values():
         old_destination = old_entry.get("destination")
-        if old_destination and old_destination not in live_destinations:
-            Path(old_destination).unlink(missing_ok=True)
+        if (old_destination and old_destination not in live_destinations
+                and Path(old_destination).is_file()):
+            Path(old_destination).unlink()
+            changed = True
 
-    save_state({"version": 3, "theme": THEME_NAME, "apps": next_apps})
-    refresh_cache()
+    save_state({"version": 3, "theme": THEME_NAME, "apps": next_apps,
+                "ui": next_ui, "copies": copies})
+    # A new cache makes every open GTK app reload its icons, so only write one
+    # when an icon was really added, changed or removed.
+    if changed or not (THEME / "icon-theme.cache").exists():
+        refresh_cache()
     print("red icon overlay: "
           f"{total} launchers, {generated} regenerated, {reused} reused, "
           f"{generic} fallbacks, {overrides} path overrides, {failed} failed")
@@ -446,4 +530,5 @@ if __name__ == "__main__":
         except BlockingIOError:
             print("red icon overlay: another refresh is already running")
         else:
-            raise SystemExit(main())
+            raise SystemExit(
+                restore_launchers() if "--restore-launchers" in sys.argv[1:] else main())

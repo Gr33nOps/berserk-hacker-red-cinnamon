@@ -6,17 +6,50 @@ CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/berserk-hacker-red-cinnamon/conky.conf
 LOG_DIR="${XDG_RUNTIME_DIR:-/tmp}/hacker-widgets"
 mkdir -p "$LOG_DIR"
 
-screen_width=$(xrandr --query 2>/dev/null | awk '/^Screen 0:/{print $8; exit}')
-screen_height=$(xrandr --query 2>/dev/null | awk '/^Screen 0:/{gsub(/,/, "", $10); print $10; exit}')
-screen_width=${screen_width:-1366}
-screen_height=${screen_height:-768}
+# At login this can start before the X server is ready.
+for _ in $(seq 1 60); do
+    displays=$(xrandr --query 2>/dev/null) && break
+    sleep 0.5
+done
+[[ -n ${displays:-} ]] || { printf 'X display %s is not available\n' "$DISPLAY" >&2; exit 1; }
+
+# Use the primary monitor, not the combined size of every connected display.
+geometry=$(awk '
+    / connected/ {
+        for (i = 3; i <= NF; i++)
+            if ($i ~ /^[0-9]+x[0-9]+[+][0-9]+[+][0-9]+$/) {
+                if (first == "") first = $i
+                if ($3 == "primary") primary = $i
+                break
+            }
+    }
+    END { print (primary != "" ? primary : first) }' <<< "$displays")
+IFS='x+' read -r screen_width screen_height screen_x screen_y <<< "${geometry:-1366x768+0+0}"
 panel_height=36
 conky_width=330
 conky_height=486
-conky_x=$((screen_width - conky_width - 24))
-conky_y=$((panel_height + (screen_height - panel_height - conky_height) / 2))
+conky_x=$((screen_x + screen_width - conky_width - 24))
+conky_y=$((screen_y + panel_height + (screen_height - panel_height - conky_height) / 2))
 
-conky -c "$CONFIG" >"$LOG_DIR/wd-conky.log" 2>&1 &
+# Pick the network interface on every start, so moving between Wi-Fi and a
+# cable does not leave the graphs on the wrong one.
+net_iface=$(ip route show default 2>/dev/null |
+    awk '{for (i = 1; i < NF; i++) if ($i == "dev") {print $(i + 1); exit}}')
+if [[ -z $net_iface ]]; then
+    for candidate in /sys/class/net/*/wireless /sys/class/net/*/device; do
+        [[ -e $candidate ]] || continue
+        candidate=${candidate%/*}
+        net_iface=${candidate##*/}
+        break
+    done
+fi
+battery=BAT0
+for candidate in /sys/class/power_supply/BAT*; do
+    [[ -e $candidate ]] && battery=${candidate##*/} && break
+done
+sed -e "s/__NET_IFACE__/${net_iface:-lo}/g" -e "s/__BATTERY__/$battery/g" "$CONFIG" > "$LOG_DIR/conky.conf"
+
+conky -c "$LOG_DIR/conky.conf" >"$LOG_DIR/wd-conky.log" 2>&1 &
 conky_pid=$!
 trap 'kill "$conky_pid" 2>/dev/null || true' EXIT INT TERM
 

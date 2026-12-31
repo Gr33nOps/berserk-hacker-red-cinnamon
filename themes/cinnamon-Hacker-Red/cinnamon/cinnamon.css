@@ -238,7 +238,7 @@ StScrollBar {
   background-color: rgba(0, 0, 0, 0.7);
   border: 1px solid #2b0e15;
   border-radius: 15px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.9), 0 0 5px rgba(255,0,0,0.2);
+  box-shadow: 0 4px 15px rgba(255,0,0,0.2);
   margin-bottom: 12px;
   -st-anchor-y-offset: -12px; }
   .menu-top {
@@ -254,7 +254,7 @@ StScrollBar {
    background-color: rgba(0, 0, 0, 0.5);
    border: 1px solid #2b0e15;
    border-radius: 4px;
-   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6), 0 0 4px rgba(255,0,0,0.15); }
+   box-shadow: 0 2px 10px rgba(255,0,0,0.15); }
   .popup-sub-menu .popup-menu-item:ltr {
     padding-left: 2.5em; }
   .popup-sub-menu .popup-menu-item:rtl {
@@ -814,7 +814,7 @@ StScrollBar {
   margin-top: 0.8em; }
 
 #notification {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255,0,0,0.3);
+  box-shadow: 0 4px 20px rgba(255,0,0,0.3);
   border-top-color: #b11226;
   border-radius: 15px;
   background-color: rgba(0, 0, 0, 0.75);
@@ -1063,7 +1063,7 @@ StScrollBar {
   background-color: rgba(0, 0, 0, 0.5) ;
   border-radius: 12px;
   border: 1px solid transparent;
-  box-shadow: 0 0 5px rgba(255,0,0,0.8), inset 0 0 3px rgba(255,0,0,0.2); }
+  box-shadow: inset 0 0 5px rgba(255,0,0,0.2); }
 
 .menu-search-entry-icon {
   icon-size: 1em;
@@ -1283,7 +1283,7 @@ StScrollBar {
   border-radius: 3px;
   padding: 6px 12px 12px 12px;
   font-size: 1em;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8), 0 0 5px rgba(255,0,0,0.2); }
+  box-shadow: 0 4px 15px rgba(255,0,0,0.2); }
 
 .grouped-window-list-item-label {
   font-weight: bold;
@@ -1996,7 +1996,7 @@ StScrollBar {
 
 .workspace-switch-osd, .info-osd, .media-keys-osd {
   background-color: rgba(0, 0, 0, 0.75);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255,0,0,0.2);
+  box-shadow: 0 4px 20px rgba(255,0,0,0.2);
   border: 1px solid #ff3347;
   border-radius: 15px;
   text-align: center;
@@ -2067,7 +2067,7 @@ StScrollBar {
   background-color: rgba(0, 0, 0, 0.85);
   border-radius: 15px;
   padding: 12px;
- box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 4px rgba(255,0,0,0.2);  }
+ box-shadow: 0 2px 8px rgba(255,0,0,0.2);  }
 
 /*
 On-Screen Keyboard (>= Cinnamon 6.6)
@@ -2367,7 +2367,7 @@ stage {
   background-color: rgba(17, 7, 10, 0.97);
   border: 1px solid #64101d;
   border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.72), 0 0 10px rgba(255, 51, 71, 0.18); }
+  box-shadow: 0 4px 20px rgba(255, 51, 71, 0.18); }
 
 #notification.multi-line-notification,
 .popup-menu #notification,

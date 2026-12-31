@@ -4,6 +4,9 @@ conky.config = {
   -- X11/Cinnamon theme refresh closes it unexpectedly.
   background = false,
   update_interval = 2,
+  -- Refresh less often on battery.
+  update_interval_on_battery = 5,
+  detect_battery = '__BATTERY__',
   cpu_avg_samples = 2,
   net_avg_samples = 2,
 
@@ -27,7 +30,7 @@ conky.config = {
   own_window_title = 'conky system',
   -- The launcher places this normal window precisely on the desktop layer.
   own_window_type = 'normal',
-  own_window_hints = 'undecorated,sticky,skip_taskbar,skip_pager',
+  own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
 
   use_xft = true,
   xinerama_head = 0,
@@ -59,13 +62,13 @@ ${color2}▌NET ${color}${color3}__NET_IFACE__${color}
 ${color2}▌DWN ${color}${downspeedgraph __NET_IFACE__ 12,108 2b0e15 ff3347}${color2} ${upspeedgraph __NET_IFACE__ 12,108 2b0e15 ff3347}${color2}▐${color}
 ${color3}▼ ${downspeedf __NET_IFACE__} ${color2}▲ ${color3}${upspeedf __NET_IFACE__}${color}${alignr}${color3}${totaldown __NET_IFACE__} / ${totalup __NET_IFACE__}${color}
 ${alignc}${color2}──────────────────────────────${color}
-${color2}▌BAT ${color}${color3}${execi 10 $HOME/.local/lib/berserk-hacker-red-cinnamon/widgets/scripts/system-info.sh battery-label}${color}
-${color7}${execibar 10 8,308 $HOME/.local/lib/berserk-hacker-red-cinnamon/widgets/scripts/system-info.sh battery-percent}${color2}▐${color}
+${color2}▌BAT ${color}${color3}${execi 30 $HOME/.local/lib/berserk-hacker-red-cinnamon/widgets/scripts/system-info.sh battery-label}${color}
+${color7}${execibar 30 8,308 $HOME/.local/lib/berserk-hacker-red-cinnamon/widgets/scripts/system-info.sh battery-percent}${color2}▐${color}
 ${color2}▌SYS ${color}${color3}up ${uptime}${color}${alignr}${color2}PROC${color} ${color3}${processes} run${color}
 ${color2}▌KERNEL${color} ${color3}${kernel}${color}${alignr}${color2}${nodename}${color}
 ${color2}▌TOP ${color}${color3}${top name 1}${alignr}${top cpu 1}%${color}
 ${color2}    ${color3}${top name 2}${alignr}${top cpu 2}%${color}
-${color2}MEM ${color}${color3}${top mem 1}${alignr}${top mem 1}%${color}
+${color2}MEM ${color}${color3}${top_mem name 1}${alignr}${top_mem mem 1}%${color}
 ${color2}▌WX ${color}${color3}${execpi 1800 $HOME/.local/lib/berserk-hacker-red-cinnamon/widgets/scripts/weather.sh}${color}
 ${alignc}${color2}──────────────────────────────${color}
 ${color1}${time %H:%M}${color3}${alignr}${time %a %d %b}${color}

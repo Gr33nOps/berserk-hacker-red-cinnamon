@@ -3641,7 +3641,7 @@ button.documents-load-more {
 .content-view.document-page {
   border-style: solid;
   border-width: 3px 3px 6px 4px;
-  border-image: url("assets/thumbnail-frame.svg") 3 3 6 4; }
+  border-color: #64101d; }
 
 TotemGrilo.vertical GdMainView.frame {
   border-width: 0; }
